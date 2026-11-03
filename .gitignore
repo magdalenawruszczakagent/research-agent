@@ -1,0 +1,23 @@
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# API keys and secrets
+.env
+.env.*
+!.env.example
+
+# Local processing history
+processed_youtube.txt
+seen_youtube.txt
+
+# Personal research notes and full transcripts
+Research-Agent/03 Research/
+
+# Editor and operating system
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,318 @@
+{
+  "main": {
+    "id": "225b7109ea413186",
+    "type": "split",
+    "children": [
+      {
+        "id": "bb54108de82fe892",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b8dfc9bae6a008f0",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01 Product/02 PRD.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "02 PRD"
+            }
+          },
+          {
+            "id": "1ff5bc4f8781216b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01 Product/03 EVALS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "03 EVALS"
+            }
+          },
+          {
+            "id": "18caeaa43dcd4038",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01 Product/03 EVALS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "03 EVALS"
+            }
+          },
+          {
+            "id": "5303f8af9e5ab68d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "02 Knowledge/01 Sources.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "01 Sources"
+            }
+          },
+          {
+            "id": "378aed770f76659a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01 Product/02 PRD.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "02 PRD"
+            }
+          },
+          {
+            "id": "ed6b4675db8c8c68",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "03 Research/2026-10-21 - Good Ideas Don’t Come From Design Sprints.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2026-10-21 - Good Ideas Don’t Come From Design Sprints"
+            }
+          },
+          {
+            "id": "e9b048e1a205a577",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "03 Research/2026-11-01 - A UGC masterclass from the 22-year-old who built Wispr Flow’s growth machine  Hector Serrano.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2026-11-01 - A UGC masterclass from the 22-year-old who built Wispr Flow’s growth machine  Hector Serrano"
+            }
+          }
+        ],
+        "currentTab": 6
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "dc790559fa4bbd6b",
+    "type": "split",
+    "children": [
+      {
+        "id": "1472b9a8eb2311a5",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bf7720a8c513c18c",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "08f31f922b341ed5",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "a35ac84d0cb6775d",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "a99464cbfe1b25b5",
+    "type": "split",
+    "children": [
+      {
+        "id": "0799f010ec15ccbb",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "60d3aaff3c85a541",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "01 Product/04 Roadmap.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "15d65785fb72b404",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "01 Product/04 Roadmap.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "e5218ec9142996b1",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "5c741d62c3fa95c6",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "998e2b93265b3e50",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "01 Product/04 Roadmap.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "e9b048e1a205a577",
+  "lastOpenFiles": [
+    "03 Research/2026-10-28 - Your cold email isn't a sales pitch.md",
+    "03 Research/2026-11-01 - A UGC masterclass from the 22-year-old who built Wispr Flow’s growth machine  Hector Serrano.md",
+    "03 Research/2026-10-29 - Cross-Source Synthesis.md",
+    "Research Agent.md",
+    "01 Product/01 Vision.md",
+    "02 Knowledge/01 Sources.md",
+    "01 Product/01 Principles.md",
+    "01 Product/04 Roadmap.md",
+    "01 Product/02 PRD.md",
+    "Pasted image 20261103181224.png",
+    "01 Product/03 EVALS.md",
+    "Untitled 1.md",
+    "Untitled.md",
+    "03 Research/Important.md",
+    "Pasted image 20261028222518.png",
+    "03 Research/Pasted image 20261029004652.png",
+    "03 Research/01 Notes.md",
+    "Pasted image 20261028222438.png",
+    "03 Research/2026-10-28 - Cross-Source Synthesis.md",
+    "03 Research/2026-10-25 - An 86-minute guide to finding PMF  Rob Snyder (Author, The Power of Pull).md",
+    "03 Research/2026-10-26 - AI Progress Is Smooth Until It Crosses a Threshold.md",
+    "03 Research/2026-10-27 - Does your product need to be 10x better.md",
+    "03 Research/2026-10-28 - The Design Partner Trap.md",
+    "03 Research/2026-10-28 - Daily Research Briefing.md",
+    "03 Research/2026-10-11 - Why every company now needs to think and operate like a lab team  Josh Woodward (VP Google Labs).md",
+    "03 Research/2026-10-20 - Celebrate the PM Who Says “Don’t Launch This”.md",
+    "03 Research/2026-10-21 - Good Ideas Don’t Come From Design Sprints.md",
+    "03 Research/2026-10-11 - Autonomy Only Works If You Own the Mistakes.md",
+    "03 Research/2026-10-10 - AEO Won't Get Your Plugin Recommended.md",
+    "sources.txt",
+    "sources",
+    "Untitled",
+    "Welcome.md",
+    "01 Product/Roadmap",
+    "01 Product/Evals",
+    "01 Product/PRD",
+    "03 Research",
+    "02 Knowledge",
+    "01 Product"
+  ]
+}
