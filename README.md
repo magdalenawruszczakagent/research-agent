@@ -10,6 +10,10 @@ The goal is not simply to summarize content. It is to identify what matters, und
 
 Build an AI research assistant that helps transform fragmented information into knowledge that supports better thinking, product discovery and strategic decision-making.
 
+I built Research Agent as a practical exploration of how AI agents can support knowledge work beyond simple summarization.
+
+The project allows me to experiment hands-on with AI-assisted research, workflow automation, structured reasoning, and human–AI collaboration while developing my practical Python skills.
+
 ## What it does
 
 - Collects new content from selected sources.
