@@ -9,73 +9,46 @@ from youtube_transcript_api import YouTubeTranscriptApi
 import xml.etree.ElementTree as ET
 import re
 
-print(os.getcwd())
 
 def load_sources():
-    file = open("Research-Agent/sources.txt", "r")
-def get_youtube_rss(channel_id):
-    rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+    with open("Research-Agent/sources.txt", "r", encoding="utf-8") as file:
+        return [
+            source.strip()
+            for source in file
+            if source.strip()
+        ]
+def load_ids(filename):
+    if not os.path.exists(filename):
+        return set()
 
-    response = requests.get(rss_url, timeout=10)
-    response.raise_for_status()
+    with open(filename, "r", encoding="utf-8") as file:
+        return {
+            line.strip()
+            for line in file
+            if line.strip()
+        }
 
-    root = ET.fromstring(response.text)
 
-    videos = []
+def save_ids(ids, filename):
+    with open(filename, "w", encoding="utf-8") as file:
+        for item in sorted(ids):
+            file.write(item + "\n")
 
-    namespace = {
-        "yt": "http://www.youtube.com/xml/schemas/2015",
-        "atom": "http://www.w3.org/2005/Atom"
-    }
 
-    for entry in root.findall("atom:entry", namespace):
-        video_id = entry.find("yt:videoId", namespace).text
-        title = entry.find("atom:title", namespace).text
-        published = entry.find("atom:published", namespace).text
-
-        videos.append({
-            "id": video_id,
-            "title": title,
-            "published": published,
-            "url": f"https://www.youtube.com/watch?v={video_id}"
-        })
-
-    return videos
-    sources = []
-
-    for source in file:
-        sources.append(source.strip())
-
-    file.close()
-
-    return sources
 def load_seen_youtube():
-    file = open("seen_youtube.txt", "r")
-    seen = set()
+    return load_ids("seen_youtube.txt")
 
-    for line in file:
-        seen.add(line.strip())
 
-    file.close()
-    return seen
 def save_seen_youtube(seen):
-    file = open("seen_youtube.txt", "w")
+    save_ids(seen, "seen_youtube.txt")
 
-    for video_id in seen:
-        file.write(video_id + "\n")
 
-    file.close()
 def load_processed_youtube():
-    file = open("processed_youtube.txt", "r")
+    return load_ids("processed_youtube.txt")
 
-    processed = set()
 
-    for video_id in file:
-        processed.add(video_id.strip())
-
-    file.close()
-
-    return processed
+def save_processed_youtube(processed):
+    save_ids(processed, "processed_youtube.txt")
 def save_processed_youtube(processed):
     file = open("processed_youtube.txt", "w")
 
@@ -89,8 +62,12 @@ def collect_content(source):
     if "youtube.com" in source:
         print("YouTube source detected.")
         return articles
-    response = requests.get(source)
-
+    try:
+        response = requests.get(source, timeout=15)
+        response.raise_for_status()
+    except requests.exceptions.RequestException as error:
+        print(f"Could not fetch source {source}: {error}")
+        return articles
     print(f"Status: {response.status_code}")
 
     if response.status_code == 200:
@@ -142,13 +119,7 @@ def filter_links(links):
             article_links.append(urljoin("https://www.anthropic.com", href))
 
     return article_links
-    for link in links:
-        href = link.get("href")
-
-        if href and "/engineering/" in href:
-            article_links.append(urljoin("https://www.anthropic.com", href))
-
-    return article_links
+   
 def fetch_article(url):
     print(f"Fetching: {url}")
 
@@ -288,7 +259,7 @@ Data: {article["date"]}
 URL: {article["url"]}
 Source ID: {article["source_id"]}
 Transkrypt:
-{article["transcript"][:30000]}
+{article["transcript"]}
 
 
 Prepare the analysis in English using the following sections.
@@ -315,9 +286,25 @@ Clearly distinguish the speaker's claims from your own interpretation.
 Where relevant, explore implications for how humans and AI agents collaborate, how authority and responsibility are distributed, and how organizations create conditions for discovery.
 Do not force connections if the material does not support them.
 
-7. BOOKS AND RECOMMENDATIONS
-List books explicitly recommended in the material. Include title, author, recommender, and context when available.
-Do not confuse a book being mentioned with a book being recommended. If none are found, write "No explicit book recommendations found."
+7. BOOKS, FILMS AND CULTURAL REFERENCES
+
+Extract ALL identifiable references to:
+- Books and their authors
+- Films and documentaries
+- TV series
+- Articles and other publications
+- People whose work or ideas are referenced
+
+Distinguish between:
+1. Explicit recommendations
+2. Mentioned works
+3. References used as examples or illustrations
+
+Do not require an explicit recommendation.
+A brief mention is still worth capturing.
+
+Identify the title and creator whenever possible.
+Never invent missing titles or authors.
 
 8. QUESTIONS AND HYPOTHESES
 Generate up to three thoughtful questions or hypotheses inspired by the material.
@@ -398,6 +385,24 @@ Distinguish:
 - Hypothesis: What new organizational model or way of working could be explored.
 
 Do not force a Human Systems Architecture connection when the source does not support one.
+15. QUOTES AND ATTRIBUTED IDEAS
+
+Extract memorable quotes and statements.
+
+Pay special attention to:
+- Quotes attributed to other people
+- Famous quotations referenced by the speaker
+- Original observations made by the speaker
+
+For each quote identify:
+- Exact wording, if available in transcript
+- Original author
+- Person who referenced the quote
+- Context
+- Why it matters
+
+Never attribute a quotation to the wrong person.
+Distinguish direct quotations from paraphrases.
 
 GENERAL RULES
 - Do not invent facts, quotes, people, books, or recommendations.
@@ -424,7 +429,7 @@ def analyze_article(article):
     
 
     prompt = build_analysis_prompt(article)
-    if len(prompt) > 40000:
+    if len(prompt) > 120000:
         print("⛔ Prompt jest zbyt długi. Analiza zatrzymana.")
         return None
     
@@ -455,7 +460,7 @@ def call_ai(prompt):
     ai_analyses_count += 1
     try:
         print("🤖 Wysyłam jeden materiał do modelu GPT-6 Luna...")
-
+        print(f"Długość promptu wysyłanego do AI: {len(prompt)} znaków")
         response = client.responses.create(
             model="gpt-6-luna",
             input=prompt,
@@ -524,108 +529,127 @@ def update_obsidian_analysis(article, analysis):
     return True
 
 
-print()
-print("🎥 Najnowsze odcinki Lenny's Podcast")
-
-youtube_url = "https://www.youtube.com/@LennysPodcast/videos"
-
-ydl_opts = {
-    "extract_flat": False,
-    "quiet": True,
-    "playlistend": 20
-}
-
-channel_id = "UC6t1O76G0jYXOAoYCm153dA"
-
-videos = get_youtube_rss(channel_id)
-
-print("Znaleziono filmów:", len(videos))
-
-videos = sorted(
-    videos,
-    key=lambda video: video.get("published") or "",
-    reverse=True
-)
-seen_youtube = load_seen_youtube()
-processed_youtube = load_processed_youtube()
-
-for video in videos[:20]:
-    video_id = video.get("id")
-    video_url = f"https://www.youtube.com/watch?v={video_id}"
-
-    if video_id in seen_youtube:
-        print("👀 ALREADY SEEN")
-    else:
-        print("🆕 NEW")
-
-    with yt_dlp.YoutubeDL({"quiet": True}) as ydl:
-        video_info = ydl.extract_info(video_url, download=False)
-
     print()
-    print("Tytuł:", video_info.get("title"))
-    print("Data:", video_info.get("upload_date"))
-    print("URL:", video_info.get("webpage_url"))
-
-    seen_youtube.add(video_id)
-
-save_seen_youtube(seen_youtube)
-print()
-print("📝 Pobieranie transkryptu")
-
-new_videos = [
-    video for video in videos
-    if video["id"] not in processed_youtube
-
-]
-
-if new_videos:
-    video = new_videos[0]
-
-    video_id = video["id"]
-
-    transcript_text = get_transcript(video_id)
-else:
-    print("Brak nowych filmów.")
+def main():
+        print("🎥 Najnowsze odcinki Lenny's Podcast")
 
 
-article = {
-    "source_id": video_id,
-    "source_type": "youtube",
-    "title": video["title"],
-    "date": video["published"],
-    "url": video["url"],
-    "transcript": transcript_text
-}
+        print("🎥 Najnowsze odcinki Lenny's Podcast")
+
+        youtube_url = "https://www.youtube.com/@LennysPodcast/videos"
+
+        ydl_opts = {
+            "extract_flat": False,
+            "quiet": True,
+            "playlistend": 20
+        }
+
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            channel_info = ydl.extract_info(
+                youtube_url,
+                download=False
+            )
+
+        videos = []
+
+        for entry in channel_info.get("entries", []):
+            if not entry:
+                continue
+
+            video_id = entry.get("id")
+            raw_date = entry.get("upload_date") or ""
+
+            if len(raw_date) == 8:
+                published = (
+                    f"{raw_date[:4]}-{raw_date[4:6]}-"
+                    f"{raw_date[6:8]}T00:00:00Z"
+                )
+            else:
+                published = ""
+
+            videos.append({
+                "id": video_id,
+                "title": entry.get("title"),
+                "published": published,
+                "url": entry.get("webpage_url")
+                or f"https://www.youtube.com/watch?v={video_id}"
+            })
+
+        videos = sorted(
+            videos,
+            key=lambda video: video.get("published") or "",
+            reverse=True
+        )
+
+        print("Znaleziono filmów:", len(videos))
+
+        seen_youtube = load_seen_youtube()
+        processed_youtube = load_processed_youtube()
+
+        for video in videos:
+            video_id = video["id"]
+
+            if video_id in seen_youtube:
+                print("👀 ALREADY SEEN:", video["title"])
+            else:
+                print("🆕 NEW:", video["title"])
+
+            seen_youtube.add(video_id)
+
+        save_seen_youtube(seen_youtube)
+
+        print()
+        print("📝 Pobieranie transkryptu")
+        new_videos = [
+            video for video in videos
+            if video["id"] not in processed_youtube
+        ]
+        if not new_videos:
+            print("Brak nowych filmów.")
+        else:
+            video = new_videos[0]
+            video_id = video["id"]
+            transcript_text = get_transcript(video_id)
 
 
-analysis_prompt = analyze_article(article)
-
-if analysis_prompt is None:
-    print("⛔ Analiza pominięta z powodu limitu.")
-else:
-    print("Długość promptu:", len(analysis_prompt))
-
-    if article["transcript"]:
-        analysis = call_ai(analysis_prompt)
-
-
-if analysis:
-    save_to_obsidian(article)
-    saved = update_obsidian_analysis(article, analysis)
-
-    if saved:
-        processed_youtube.add(video_id)
-        save_processed_youtube(processed_youtube)
-        print("✅ Analiza i zapis zakończone.")
-    else:
-        print("⚠️ Nie udało się zapisać analizy. Film pozostaje do ponownego przetworzenia.")
+            article = {
+                "source_id": video_id,
+                "source_type": "youtube",
+                "title": video["title"],
+                "date": video["published"],
+                "url": video["url"],
+                "transcript": transcript_text
+            }
 
 
-            
-print("Tytuł:", article["title"])
-print("Data:", article["date"])
-print("URL:", article["url"])
-print("Długość transkryptu:", len(article["transcript"]))
+            analysis_prompt = analyze_article(article)
+
+            if analysis_prompt is None:
+                print("⛔ Analiza pominięta z powodu limitu.")
+            else:
+                print("Długość promptu:", len(analysis_prompt))
+
+                if article["transcript"]:
+                    analysis = call_ai(analysis_prompt)
+
+
+            if analysis:
+                save_to_obsidian(article)
+                saved = update_obsidian_analysis(article, analysis)
+
+                if saved:
+                    processed_youtube.add(video_id)
+                    save_processed_youtube(processed_youtube)
+                    print("✅ Analiza i zapis zakończone.")
+                else:
+                    print("⚠️ Nie udało się zapisać analizy. Film pozostaje do ponownego przetworzenia.")
+
+
+                        
+            print("Tytuł:", article["title"])
+            print("Data:", article["date"])
+            print("URL:", article["url"])
+            print("Długość transkryptu:", len(article["transcript"]))
 
 
 def build_daily_briefing():
@@ -811,4 +835,4 @@ def run_cross_source_synthesis():
     output_path.write_text(report, encoding="utf-8")
     print(f"Cross-source synthesis saved: {output_path}")
 if __name__ == "__main__":
-    pass
+    main()
